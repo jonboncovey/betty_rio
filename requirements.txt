@@ -1,0 +1,23 @@
+# LLM inference
+llama-cpp-python>=0.3.0
+
+# RAG pipeline
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+
+# TTS
+piper-tts>=1.2.0
+
+# Audio I/O
+sounddevice>=0.5.0
+numpy>=1.26.0
+
+# Config & utilities
+pyyaml>=6.0
+pydantic>=2.0
+
+# Network (Dash Pi communication)
+websockets>=13.0
+grpcio>=1.60.0
+grpcio-tools>=1.60.0
+protobuf>=5.0

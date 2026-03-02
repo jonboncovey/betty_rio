@@ -1,0 +1,41 @@
+# betty_rio configuration
+
+llm:
+  model_path: "models/llama-3.2-3b-instruct.Q4_K_M.gguf"
+  n_ctx: 2048          # context window size
+  n_threads: 4         # Pi 5 has 4 cores
+  n_gpu_layers: 0      # no GPU on Pi
+  temperature: 0.3     # low temp = more factual, less creative
+  max_tokens: 256      # keep responses concise for TTS
+
+rag:
+  db_path: "data/chroma_db"
+  embedding_model: "all-MiniLM-L6-v2"
+  chunk_size: 500      # tokens per chunk
+  chunk_overlap: 50
+  top_k: 5             # number of chunks to retrieve
+
+tts:
+  model_path: "models/piper/en_US-lessac-medium.onnx"
+  sample_rate: 22050
+  speaker_id: 0
+
+stt:
+  model_path: "models/whisper-base.bin"
+  language: "en"
+  use_push_to_talk: true   # recommended for car environment
+
+sensor:
+  dash_pi_host: "192.168.1.10"
+  dash_pi_port: 50051
+  protocol: "grpc"         # "grpc" or "websocket"
+
+alerts:
+  enabled: true
+  cooldown_seconds: 30     # don't repeat the same alert within this window
+  rules_path: "data/alert_rules.yaml"
+
+personality:
+  name: "Betty"
+  system_prompt_path: "prompts/system.txt"
+  voice_style: "concise"   # keep TTS output short
